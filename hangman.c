@@ -6,6 +6,7 @@ int main(void)
 {
     char word[] = "METAMORPHOSIS";
     char blank[] = "_____________";
+    char alphabet[] = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z";
     char guess;
     char ch = '_';
     int count = 0;
@@ -103,27 +104,36 @@ int main(void)
 
         if (count == 10){
             printf("GAME OVER\n");
+            printf("The correct word is: %s\n", word);
             break;
         }
-
-        printf("Guess the word: %s", blank);
+        
+        printf("Guess the word: %s\n", blank);
+        printf("%s\n", alphabet);
         
         // get the letter entered by the user
         while ((guess = toupper(getchar())) != '\n'){
             char *pos_let = word;
             if ((strchr(word, guess) == NULL))
                 count++;
-            
+                       
             // replace underscore with the letter guessed
             while ((pos_let = strchr(pos_let, guess)) != NULL){
                 blank[pos_let - word] = guess;
                 pos_let++;
-                
+            }   
+            
+            // replace entered letter in the alphabet with underscore
+            char *guessed_letter = alphabet;
+            while ((guessed_letter = strchr(guessed_letter, guess)) != NULL){
+                alphabet[guessed_letter - alphabet] = '_';
             }
-
         }
-    
     }
-    
+
+    if (strcmp(word, blank) == 0){
+        printf("Guess the word: %s\n", blank);
+        printf("Congrats! You guessed the word correctly.\n");
+    }
     return 0;
 }
